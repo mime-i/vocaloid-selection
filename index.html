@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="あなたのボカロ各年1選">
+  <title>あなたのボカロ各年1選</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+
+        <div class="header-title">
+          <h1>あなたのボカロ各年1選</h1>
+          <p>MY VOCALOID SELECTION 2007–2026</p>
+        </div>
+      
+        <div class="export-buttons header-buttons">
+          <button id="download-button">
+            PNG画像を保存
+          </button>
+      
+          <button id="share-button" class="secondary-button">
+            共有・URLをコピー
+          </button>
+        </div>
+      
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <h2>あなたの20年分の1選</h2>
+      <p>それぞれの年を選択して、あなたの1曲を決めましょう。</p>
+
+      <div class="search-jump-area">
+        <a href="#search-section" class="search-jump-button">
+          曲を検索する
+        </a>
+      </div>
+
+      <div class="progress-area">
+        <div class="progress-label">
+          <span>選定状況</span>
+          <span id="progress-text">0 / 20 年</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 20年分のグリッド -->
+    <section id="selection-grid" class="selection-grid"></section>
+
+    <!-- 検索エリア -->
+    <section class="search-section" id="search-section">
+      <h2>曲名で検索</h2>
+      <p>合成音声を使用したオリジナル楽曲を選択してください。仕様上、合成音声以外の曲も検索結果として表示されます。</p>
+
+      <div class="search-box">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="曲名を入力してください"
+        >
+        <button id="search-button">検索</button>
+      </div>
+
+      <div id="search-results"></div>
+    </section>
+
+    <footer>
+      <p>あなたのボカロ各年1選</p>
+    </footer>
+
+  </main>
+
+  <!-- 背景を暗くするオーバーレイ -->
+  <div id="modal-overlay" class="modal-overlay">
+
+    <!-- ランキングポップアップ -->
+    <div class="modal-content" role="dialog"
+         aria-modal="true" aria-labelledby="modal-title">
+
+      <div class="modal-header">
+        <div>
+          <span class="modal-subtitle">YEARLY SELECTION</span>
+          <h2 id="modal-title">2007年に投稿された代表曲</h2>
+        </div>
+        <button id="close-modal" class="close-button"
+                aria-label="閉じる">×</button>
+      </div>
+
+      <div class="modal-body">
+
+        <section class="modal-pick-section">
+          <h3>現在の1選</h3>
+          <div id="current-pick"></div>
+        </section>
+
+        <section class="modal-candidate-section">
+          <h3>1選候補</h3>
+          <div id="candidate-list"></div>
+        </section>
+
+        <section class="modal-ranking-section">
+        <h3 id="ranking-heading">掲載曲</h3>
+          <p class="sample-notice">
+          </p>
+          <div id="ranking-list"></div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 画像プレビュー画面 -->
+    <div id="preview-overlay" class="preview-overlay">
+
+        <div class="preview-modal">
+  
+        <div class="preview-header">
+            <h2>画像のプレビュー</h2>
+  
+            <button id="close-preview" class="close-button">
+            ×
+            </button>
+        </div>
+  
+        <p class="preview-description">
+            保存する画像を確認してください。
+        </p>
+  
+        <div class="preview-image-area">
+            <img id="preview-image" src="" alt="1選一覧のプレビュー">
+        </div>
+  
+        <div class="preview-buttons">
+            <button id="save-preview-button">
+            PNG画像を保存
+            </button>
+  
+            <button id="back-preview-button" class="secondary-button">
+            戻って編集する
+            </button>
+        </div>
+  
+    </div>
+
+  <!-- 通知メッセージ -->
+    <div id="toast" class="toast">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- PNG出力用ライブラリ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
