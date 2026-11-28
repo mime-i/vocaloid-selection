@@ -444,9 +444,55 @@ const years = Array.from(
   
     progressBar.style.width =
       `${count / 20 * 100}%`;
+
+   /* =================================
+   すべての1選・候補リストをクリア
+================================= */
+
+document.getElementById("clear-all-button")
+  .addEventListener("click", () => {
+
+    // 登録済みの1選の数
+    const pickCount = years.filter(
+      year => selectedSongs[year]
+    ).length;
+
+    // 全年度の候補曲数
+    const candidateCount = Object.values(candidates)
+      .reduce((total, songs) => {
+        return total + (
+          Array.isArray(songs) ? songs.length : 0
+        );
+      }, 0);
+
+    // 削除対象がない場合
+    if (pickCount === 0 && candidateCount === 0) {
+      showToast("削除するデータがありません");
+      return;
+    }
+
+    // 実行前の確認
+    const confirmed = window.confirm(
+      `登録済みの1選 ${pickCount}件と候補曲 ${candidateCount}件をすべて削除します。\n\nこの操作は元に戻せません。\n\nよろしいですか？`
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    // 1選と候補リストを空にする
+    selectedSongs = {};
+    candidates = {};
+
+    // 保存して画面を更新
+    saveData();
+    renderGrid();
+
+    showToast("1選と候補リストをすべてクリアしました");
+
+  });
   
-  }
-  
+  }  
   
   /* =================================
      モーダルを開く
