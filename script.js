@@ -1485,32 +1485,50 @@ await Promise.all(
 document.getElementById("save-preview-button")
   .addEventListener("click", () => {
 
-    if (!previewBlob) {
+    if (!previewCanvas) {
       showToast("画像がまだ生成されていません");
       return;
     }
 
-    // PNGのダウンロード用URLを作成
-    const downloadUrl = URL.createObjectURL(previewBlob);
+    try {
+      // CanvasからPNG画像を取得
+      const dataUrl = previewCanvas.toDataURL("image/png");
 
-    const link = document.createElement("a");
+      // Data URLをBlobに変換
+      const base64 = dataUrl.split(",")[1];
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
 
-    link.href = downloadUrl;
-    link.download = "vocaloid-selection.png";
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
 
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+      const blob = new Blob([bytes], {
+        type: "image/png"
+      });
 
-    // iPhoneでは確認画面が出る場合があるため、
-    // すぐにURLを破棄しない
-    setTimeout(() => {
-      URL.revokeObjectURL(downloadUrl);
-    }, 60000);
+      // ダウンロード用URLを作成
+      const downloadUrl = URL.createObjectURL(blob);
 
-    showToast(
-      "ダウンロードを開始しました。保存先を確認してください。"
-    );
+      const link = document.createElement("a");
+      link.href = downloadUrl;
+      link.download = "vocaloid-selection.png";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      // URLを少し後に解放
+      setTimeout(() => {
+        URL.revokeObjectURL(downloadUrl);
+      }, 60000);
+
+      showToast("ダウンロードを開始しました。保存先を確認してください。");
+
+    } catch (error) {
+      console.error(error);
+      showToast("PNG画像を保存できませんでした");
+    }
 
   });
 
