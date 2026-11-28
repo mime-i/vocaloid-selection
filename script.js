@@ -1292,6 +1292,7 @@ async function searchSongs() {
 ================================= */
 
 let previewCanvas = null;
+let previewBlob = null;
 
 const previewOverlay = document.getElementById(
   "preview-overlay"
@@ -1456,10 +1457,18 @@ await Promise.all(
 
 }
 
-      // プレビュー画像を作成
-      previewImage.src = previewCanvas.toDataURL(
-        "image/png"
-      );
+      // PNGをBlob形式に変換
+      previewBlob = await new Promise(resolve => {
+        previewCanvas.toBlob(resolve, "image/png");
+      });
+
+      if (!previewBlob) {
+        throw new Error("PNG画像を変換できませんでした");
+      }
+
+      // プレビュー画像を表示
+      previewImage.src = URL.createObjectURL(previewBlob);
+
 
       // プレビューを表示
       previewOverlay.classList.add("active");
@@ -1486,22 +1495,34 @@ await Promise.all(
 document.getElementById("save-preview-button")
   .addEventListener("click", () => {
 
-    if (!previewCanvas) return;
+    if (!previewBlob) {
+      showToast("画像がまだ生成されていません");
+      return;
+    }
+
+    // PNGのダウンロード用URLを作成
+    const downloadUrl = URL.createObjectURL(previewBlob);
 
     const link = document.createElement("a");
 
+    link.href = downloadUrl;
     link.download = "vocaloid-selection.png";
 
-    link.href = previewCanvas.toDataURL("image/png");
-
+    document.body.appendChild(link);
     link.click();
+    link.remove();
 
-    closePreview();
+    // iPhoneでは確認画面が出る場合があるため、
+    // すぐにURLを破棄しない
+    setTimeout(() => {
+      URL.revokeObjectURL(downloadUrl);
+    }, 60000);
 
-    showToast("PNG画像を保存しました！");
+    showToast(
+      "ダウンロードを開始しました。保存先を確認してください。"
+    );
 
   });
-
 
 // プレビューを閉じる
 function closePreview() {
