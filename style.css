@@ -246,6 +246,11 @@
     background: #f3eeee;
     color: #9b6666;
   }
+
+.clear-all-button {
+  margin-top: 12px;
+  cursor: pointer;
+}
   
   /* 出力 */
   .export-buttons {
