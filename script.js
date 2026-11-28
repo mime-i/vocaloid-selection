@@ -1457,18 +1457,8 @@ await Promise.all(
 
 }
 
-      // PNGをBlob形式に変換
-      previewBlob = await new Promise(resolve => {
-        previewCanvas.toBlob(resolve, "image/png");
-      });
-
-      if (!previewBlob) {
-        throw new Error("PNG画像を変換できませんでした");
-      }
-
       // プレビュー画像を表示
-      previewImage.src = URL.createObjectURL(previewBlob);
-
+      previewImage.src = previewCanvas.toDataURL("image/png");
 
       // プレビューを表示
       previewOverlay.classList.add("active");
